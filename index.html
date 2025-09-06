@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="عبير الخلود - تجربة عطور فريدة تتناسب مع ذوقك الرفيع">
+    <meta name="theme-color" content="#8B5A2B">
+    <title>عبير الخلود - عطور فاخرة</title>
+    <link rel="icon" href="img/عبير الخلود.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    
+    <!-- Clear cart before any other scripts run -->
+    <script>
+        // Clear cart from localStorage
+        localStorage.removeItem('cart');
+        
+        // Override addToCart to prevent static products
+        const originalAddToCart = window.addToCart;
+        window.addToCart = function(product) {
+            if (!product) return;
+            
+            // Skip static products
+            const isStatic = (
+                product.isStatic === true ||
+                product.id === 'fixed-product' ||
+                (product.price === 0 && product.quantity === 1) ||
+                (product.id && product.id.toString().includes('static')) ||
+                (product.name && product.name.toString().toLowerCase().includes('static'))
+            );
+            
+            if (isStatic) {
+                console.log('Blocked static product from being added:', product);
+                return;
+            }
+            
+            if (originalAddToCart) {
+                return originalAddToCart.apply(this, arguments);
+            }
+        };
+    </script>
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <header class="main-header">
+        <nav class="main-nav container">
+            <a href="#" class="logo">عبير الخلود</a>
+            
+            <button class="hamburger" aria-label="القائمة" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="#home" class="active" data-scroll="#home">الرئيسية</a></li>
+                <li><a href="#advisor" data-scroll="#advisor">المستشار الذكي</a></li>
+                <li><a href="#products" data-scroll="#products">منتجاتنا</a></li>
+                <li><a href="#about" data-scroll="#about">من نحن</a></li>
+                <li><a href="#contact" data-scroll="#contact">اتصل بنا</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="cart-icon" aria-label="عربة التسوق">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <a href="#products" class="cta-button" data-scroll="#products">تسوق الآن</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <main>
+        <!-- Hero Carousel -->
+        <section id="home" class="hero-carousel">
+            <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <!-- Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+                
+                <!-- Slides -->
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="hero-slide" style="background-image: url('img/hero-bg.jpg');">
+                            <div class="hero-content">
+                                <h1>اكتشف عطرك المميز</h1>
+                                <hr class="line-1">
+                                <p>مجموعتنا الفاخرة من العطور المستوحاة من أرقى الروائح العالمية</p>
+                                <a href="#advisor" class="cta-button" data-scroll="#advisor">جرب المستشار الذكي</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="hero-slide" style="background-image: url('img/bg-hero-2.jfif');">
+                            <div class="hero-content">
+                                <h1>أجمل العطور الفاخرة</h1>
+                                <hr class="line-1">
+                                <p>اختر من بين تشكيلتنا الحصرية من العطور النادرة</p>
+                                <a href="#products" class="cta-button" data-scroll="#products">تصفح المنتجات</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+
+                    <div class="carousel-item">
+                        <div class="hero-slide" style="background-image: url('img/sale-up-to-20%25.jpg');">
+                        <div class="slid-3">
+                                    <div class="hero-content">
+                                        <h1>عروض حصرية</h1>
+                                        <hr class="line-1">
+                                        <p>استمتع بخصومات وعروض خاصة على مجموعتنا المميزة</p>
+                                        <div class="countdown-timer">
+                                            <div class="countdown-item">
+                                                <div class="flip-container" id="days-flip">
+                                                    <div class="flipper">
+                                                        <div class="flip-front">
+                                                            <span class="number">00</span>
+                                                        </div>
+                                                        <div class="flip-back">
+                                                            <span class="number">00</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <span class="countdown-label">أيام</span>
+                                            </div>
+                                            <div class="countdown-item">
+                                                <div class="flip-container" id="hours-flip">
+                                                    <div class="flipper">
+                                                        <div class="flip-front">
+                                                            <span class="number">00</span>
+                                                        </div>
+                                                        <div class="flip-back">
+                                                            <span class="number">00</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <span class="countdown-label">ساعات</span>
+                                            </div>
+                                            <div class="countdown-item">
+                                                <div class="flip-container" id="minutes-flip">
+                                                    <div class="flipper">
+                                                        <div class="flip-front">
+                                                            <span class="number">00</span>
+                                                        </div>
+                                                        <div class="flip-back">
+                                                            <span class="number">00</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <span class="countdown-label">دقائق</span>
+                                            </div>
+                                        </div>
+                                        <a href="#contact" class="cta-button" data-scroll="#contact">تواصل معنا</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+                
+                <!-- Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- قسم المستشار الذكي -->
+        <section id="advisor" class="section">
+            <div class="container">
+                <h2 class="section-title">المستشار الذكي للعطور</h2>
+                <p class="section-subtitle">اختر العطر المثالي الذي يناسب ذوقك</p>
+                
+                <div class="advisor-container">
+                    <div class="advisor-steps">
+                        <!-- سيتم إضافة خطوات المستشار هنا عبر JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المنتجات المميزة -->
+        <section id="products" class="section">
+            <div class="container">
+                <h2 class="section-title">منتجاتنا المميزة</h2>
+                <p class="section-subtitle">اكتشف أحدث تشكيلاتنا الفاخرة</p>
+                
+                <div class="products-grid" id="featured-products">
+                    <!-- سيتم إضافة المنتجات هنا عبر JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم من نحن -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">من نحن</h2>
+                        <p class="section-sub">نحن في عبير الخلود نؤمن بأن العطر هو بصمتك الشخصية التي تتركها أينما ذهبت. نقدم لكم تشكيلة فريدة من العطور الفاخرة التي تعكس أناقتكم وتميزكم.</p>
+                        <p class="section-sub">نختار أفضل المكونات الطبيعية والزيوت العطرية لنقدم لكم تجربة شم فريدة لا تُنسى.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="img/perfume-lab.jpg" alt="مختبر العطور">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الاتصال -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">تواصل معنا</h2>
+                <p class="section-subtitle">يسعدنا تواصلكم معنا في أي وقت</p>
+                
+                <div class="contact-container">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" required placeholder="الاسم الكامل">
+                            <label for="name">الاسم الكامل</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" required placeholder="البريد الإلكتروني">
+                            <label for="email">البريد الإلكتروني</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="5" required placeholder="رسالتك"></textarea>
+                            <label for="message">رسالتك</label>
+                        </div>
+                        <button type="submit" class="cta-button">إرسال الرسالة</button>
+                    </form>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <a href="#"><i class="fas fa-map-marker-alt"></i></a>
+                            <div>
+                                <h4>العنوان</h4>
+                                <p>القاهرة, مصر</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <a href="tel:+20123456789"><i class="fas fa-phone"></i></a>
+                            <div>
+                                <h4>هاتف</h4>
+                                <p>20123456789<span>+</span></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <div>
+                                <h4>البريد الإلكتروني</h4>
+                                <p>abeer-alkholood@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>عبير الخلود</h3>
+                    <p>نقدم لكم أجود أنواع العطور الفاخرة التي تعكس أناقتكم وتميزكم.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="سناب شات"><i class="fab fa-snapchat-ghost"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#products" data-scroll="#products">منتجاتنا</a></li>
+                        <li><a href="#advisor" data-scroll="#advisor">المستشار الذكي</a></li>
+                        <li><a href="#about" data-scroll="#about">من نحن</a></li>
+                        <li><a href="#contact" data-scroll="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>النشرة البريدية</h4>
+                    <p>اشترك في نشرتنا البريدية لتصلك آخر العروض والتخفيضات</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="بريدك الإلكتروني" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 عبير الخلود. جميع الحقوق محفوظة. | this website is made by <a href="https://mohammedashraf141414-byte.github.io/my-portfolio/" class="my-name" target="_blank">mohammed ashraf</a></p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa" aria-hidden="true"></i>
+                    <i class="fab fa-cc-mastercard" aria-hidden="true"></i>
+                    <i class="fab fa-cc-paypal" aria-hidden="true"></i>
+                    <i class="fab fa-apple-pay" aria-hidden="true"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- السلة الجانبية -->
+    <aside class="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart" aria-label="إغلاق السلة">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items">
+            <!-- سيتم إضافة عناصر السلة هنا عبر JavaScript -->
+            <p class="empty-cart">سلة التسوق فارغة</p>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>المجموع:</span>
+                <span class="total-amount">0 ج.م</span>
+            </div>
+            <button class="checkout-btn">إتمام الشراء</button>
+        </div>
+    </aside>
+    
+    <!-- زر العودة للأعلى -->
+    <button class="back-to-top" aria-label="العودة للأعلى" onclick="smoothScrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- إشعارات -->
+    <div class="notification" id="notification"></div>
+
+    <!-- JavaScript -->
+    <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="script/app.js"></script>
+    <script>
+        // Initialize carousel with custom settings
+        document.addEventListener('DOMContentLoaded', function() {
+            var myCarousel = document.querySelector('#heroCarousel');
+            var carousel = new bootstrap.Carousel(myCarousel, {
+                interval: 5000,
+                touch: true,
+                wrap: true
+            });
+
+            // Countdown Timer with Flip Animation
+            function updateCountdown() {
+                // Set the countdown to 29 days, 23 hours, and 59 minutes from now
+                const countDownDate = new Date();
+                countDownDate.setDate(countDownDate.getDate() + 29);
+                countDownDate.setHours(23, 59, 0, 0);
+                
+                // Store previous values for comparison
+                let prevDays = 0;
+                let prevHours = 0;
+                let prevMinutes = 0;
+                
+                // Flip animation function
+                function flip(element, newNum, prevNum) {
+                    const flipContainer = element.closest('.flip-container');
+                    if (!flipContainer) return;
+                    
+                    const flipper = flipContainer.querySelector('.flipper');
+                    const flipFront = flipContainer.querySelector('.flip-front .number');
+                    const flipBack = flipContainer.querySelector('.flip-back .number');
+                    const flipTop = flipContainer.querySelector('.flip-top .number');
+                    const flipBottom = flipContainer.querySelector('.flip-bottom .number');
+                    
+                    // Set the back face to the new number
+                    if (flipBack) flipBack.textContent = newNum.toString().padStart(2, '0');
+                    if (flipBottom) flipBottom.textContent = newNum.toString().padStart(2, '0');
+                    
+                    // Start the flip animation
+                    flipper.style.transform = 'rotateX(-180deg)';
+                    
+                    // After animation completes, reset for next flip
+                    setTimeout(() => {
+                        if (flipFront) flipFront.textContent = newNum.toString().padStart(2, '0');
+                        if (flipTop) flipTop.textContent = newNum.toString().padStart(2, '0');
+                        flipper.style.transform = 'rotateX(0deg)';
+                    }, 600);
+                }
+                
+                function updateTimer() {
+                    // Get today's date and time
+                    const now = new Date().getTime();
+                    
+                    // Find the distance between now and the countdown date
+                    const distance = countDownDate - now;
+                    
+                    // Calculate time units (no seconds needed)
+                    const days = Math.max(0, Math.floor(distance / (1000 * 60 * 60 * 24)));
+                    const hours = Math.max(0, Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+                    const minutes = Math.max(0, Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+                    
+                    // Get the countdown elements
+                    const daysElement = document.querySelector('#days-flip .flip-front .number');
+                    const hoursElement = document.querySelector('#hours-flip .flip-front .number');
+                    const minutesElement = document.querySelector('#minutes-flip .flip-front .number');
+                    
+                    // Update days with flip animation if changed
+                    if (days !== prevDays && daysElement) {
+                        flip(daysElement, days, prevDays);
+                        prevDays = days;
+                    }
+                    
+                    // Update hours with flip animation if changed
+                    if (hours !== prevHours && hoursElement) {
+                        flip(hoursElement, hours, prevHours);
+                        prevHours = hours;
+                    }
+                    
+                    // Update minutes with flip animation if changed
+                    if (minutes !== prevMinutes && minutesElement) {
+                        flip(minutesElement, minutes, prevMinutes);
+                        prevMinutes = minutes;
+                    }
+                    
+                    // If the countdown is finished, clear the interval
+                    if (distance <= 0) {
+                        clearInterval(timer);
+                    }
+                }
+                
+                // Initial call to set the timer immediately
+                updateTimer();
+                
+                // Update every minute instead of every second
+                const timer = setInterval(updateTimer, 60000);
+            }
+            
+            // Initialize countdown when the page loads
+            updateCountdown();
+        });
+    </script>
+</body>
+</html>

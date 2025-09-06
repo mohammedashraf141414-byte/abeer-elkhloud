@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الدفع - عبير الخلود</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/checkout.css">
+</head>
+<body>
+    <div class="checkout-container">
+        <!-- Left Side - Order Summary -->
+        <div class="order-summary">
+            <div class="order-header">
+                <h2>ملخص الطلب</h2>
+                <a href="index.html" class="back-to-shop">
+                    <i class="fas fa-arrow-right"></i> العودة للمتجر
+                </a>
+            </div>
+            
+            <div class="order-items" id="order-items">
+                <!-- Order items will be dynamically inserted here by JavaScript -->
+                <p class="empty-cart">جاري تحميل سلة التسوق...</p>
+            </div>
+
+            <div class="order-totals">
+                <div class="subtotal">
+                    <span>المجموع الفرعي</span>
+                    <span id="subtotal-amount">0 ج.م</span>
+                </div>
+                <div class="shipping">
+                    <span>الشحن</span>
+                    <span id="shipping-amount">50 ج.م</span>
+                </div>
+                <div class="total">
+                    <span>الإجمالي</span>
+                    <span id="total-amount">50 ج.م</span>
+                </div>
+            </div>
+
+            <div class="secure-payment">
+                <i class="fas fa-lock"></i>
+                <span>دفع آمن ومشفر</span>
+            </div>
+        </div>
+
+        <!-- Right Side - Checkout Form -->
+        <div class="checkout-form">
+            <div class="form-container">
+                <h2>تفاصيل الدفع</h2>
+                
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="fullname">الاسم بالكامل</label>
+                        <div class="input-with-clear">
+                            <input type="text" id="fullname" name="fullname" required>
+                            <button type="button" class="clear-input" aria-label="مسح النص">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <div class="input-with-clear">
+                            <input type="email" id="email" name="email" required>
+                            <button type="button" class="clear-input" aria-label="مسح النص">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <span class="validation-icon"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <div class="input-with-clear">
+                            <input type="tel" id="phone" name="phone" required>
+                            <button type="button" class="clear-input" aria-label="مسح النص">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <span class="validation-icon"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">العنوان بالتفصيل</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">المدينة</label>
+                        <select id="city" name="city" required>
+                            <option value="">اختر المدينة</option>
+                            <option value="cairo">القاهرة</option>
+                            <option value="alex">الإسكندرية</option>
+                            <option value="giza">الجيزة</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="payment-method">
+                        <h3>طريقة الدفع</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card" checked>
+                                <span>بطاقة ائتمان/خصم</span>
+                                <i class="fas fa-credit-card"></i>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="ewallet">
+                                <span>المحفظة الإلكترونية</span>
+                                <i class="fas fa-wallet"></i>
+                            </label>
+                        </div>
+                        
+                        <div id="ewallet-options" class="ewallet-options" style="display: none; margin-top: 15px;">
+                            <div class="form-group">
+                                <label for="ewallet-type">اختر المحفظة الإلكترونية</label>
+                                <div class="select-wrapper">
+                                    <select id="ewallet-type" name="ewallet-type" class="form-control" required>
+                                        <option value="">-- اختر المحفظة --</option>
+                                        <option value="vodafone">Vodafone Cash</option>
+                                        <option value="orange">Orange Cash</option>
+                                        <option value="etisalat">e& Cash</option>
+                                        <option value="we">We Pay</option>
+                                        <option value="cib">CIB Wallet</option>
+                                        <option value="other">Other Wallets</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="ewallet-details" style="display: none;">
+                                <div class="form-group">
+                                    <label for="wallet-number">رقم المحفظة</label>
+                                    <input type="tel" id="wallet-number" name="wallet-number" placeholder="أدخل رقم المحفظة" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="wallet-pin">الرقم السري (6 أرقام)</label>
+                                    <input type="password" id="wallet-pin" name="wallet-pin" 
+                                           placeholder="••••••" 
+                                           maxlength="6" 
+                                           pattern="\d{6}" 
+                                           inputmode="numeric"
+                                           required>
+                                    <small class="form-text">يجب أن يتكون الرقم السري من 6 أرقام</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-details">
+                        <div class="form-group">
+                            <label for="card-number">رقم البطاقة</label>
+                            <div class="card-input">
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" dir="ltr">
+                                <div class="card-input-icons">
+                                    <button type="button" id="scan-card-btn" class="scan-btn" title="مسح البطاقة">
+                                        <i class="fas fa-camera"></i>
+                                    </button>
+                                    <i class="fab fa-cc-visa" id="card-type"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-row">
+                            <div class="form-group">
+                                <label for="expiry">تاريخ الانتهاء</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <div class="cvv-input">
+                                    <input type="text" id="cvv" placeholder="123" maxlength="3">
+                                    <i class="fas fa-question-circle" title="الرقم المكون من 3 أرقام في ظهر البطاقة"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="pay-now-btn">
+                        <i class="fas fa-lock"></i> إتمام الدفع
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" hidden>
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>تم الدفع بنجاح!</h2>
+            <p>شكراً لشرائك من عبير الخلود. سيتم شحن طلبك خلال 2-3 أيام عمل.</p>
+            <p>رقم الطلب: <span>#ORD-2025-001</span></p>
+            <a href="index.html" class="back-to-home">العودة للصفحة الرئيسية</a>
+        </div>
+    </div>
+
+    <!-- Card.io library for card scanning -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/card-js@1.0.1/dist/card-js.min.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/card-validator@6.2.0/dist/card-validator.min.js"></script>
+    <!-- Camera Preview Modal -->
+    <div id="camera-modal" class="camera-modal">
+        <div class="camera-preview">
+            <video id="camera-feed" autoplay playsinline></video>
+            <div class="scan-overlay">
+                <div class="scan-line"></div>
+            </div>
+        </div>
+        <p style="color: white; margin-bottom: 1rem;">ضع البطاقة داخل الإطار لمسحها ضوئياً</p>
+        <div class="camera-controls">
+            <button id="close-camera" class="camera-btn secondary">
+                <i class="fas fa-times"></i> إغلاق
+            </button>
+        </div>
+    </div>
+    
+    <script type="module" src="https://cdn.jsdelivr.net/npm/qrcode-reader@1.0.4/build/qrcode-reader.min.js"></script>
+    <script src="script/checkout.js" defer></script>
+    
+    <!-- Initialize cart and update UI -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cart data is loaded and processed by checkout.js
+        });
+    </script>
+</body>
+</html>
